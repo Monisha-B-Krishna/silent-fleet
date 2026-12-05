@@ -4,7 +4,7 @@ InferWorks Hackathon 2026 · Monisha
 
 Twelve months of readings (May 2025 – Apr 2026) from 54 connected home inverters in Bengaluru, turned into three decisions for the COO: **who to call, where to sell, and what to recommend.**
 
-**Live app:** _add the Streamlit link here_
+**Live app:** https://suryavolt-silent-fleet-monishabk.streamlit.app/
 
 ## What is in the app
 
