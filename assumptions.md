@@ -1,0 +1,25 @@
+- Old-gateway (1.x) files converted using Arjun's P.S.: UTC epoch -> IST, °F -> °C, current sign flipped, err 0-6 -> E00-E06, other codes -> UNKNOWN.
+- Per-unit CSVs used as the source; all_devices.parquet used only as a cross-check (it excludes 1.x units).
+- Duplicate (device, timestamp) rows dropped, keeping the first.
+- SV-0054 rows dated 2000-01-01 treated as clock reset and dropped (240 rows).
+- SOC >100 (e.g. 255) and temperature <0°C (e.g. -40) treated as 'no reading' sentinels -> blank.
+- Battery voltage outside 75-125% of nominal system voltage -> blank.
+- Fault codes 17 and 33 (SV-0016/0023/0032) not in documentation -> kept as UNKNOWN, not interpreted.
+- Grid-tie units (no battery) excluded from battery-health analysis.
+- Battery ran out = E03 (low-battery shutdown) during a cut OR SOC <= 10%. The Wi-Fi module keeps reporting after the inverter shuts off, so silence is not a reliable signal.
+- Area comparisons use the median per-home rate (cuts/month, cut-hours/month) over days actually observed, not raw totals.
+- Burstiness = share of an area's yearly cuts falling in its worst 4 weeks.
+- Call list uses transparent points, not ML (54 units is too few to train or validate a model).
+- Deep discharge: lead-acid SOC < 50%, LFP SOC < 20% (lead-acid life drops sharply beyond 50% DoD).
+- Normal LFP ageing assumed ~2-3% SOH/yr; >=5%/yr = urgent, >=3.5%/yr = watch.
+- "Hot" = hottest 25% of the fleet (relative), since absolute temps stay below 42°C.
+- Cell imbalance > 50 mV (p95) treated as concerning for LFP.
+- Priority: score >=5 call this week, 3-4 this month, <=2 monitor.
+- Hybrids drain overnight by design, so LFP "deep discharge" = SOC < 5% (near-empty), not < 20%.
+- Overload judged by actual E01 trips (>=12/yr), not load vs rated_w (installer-entered ratings may be wrong).
+- Cell imbalance threshold raised to 80 mV p95 after 50 mV flagged nearly every LFP unit.
+- Priority: score >=8 this week, 4-7 this month, <=3 monitor.
+- Solar yield measured from grid-tie units only (hybrids curtail solar when the battery is full).
+- Inverter sized to household p95 load + 20% headroom; battery sized to ride the area's p90 cut at its typical load during cuts.
+- Catalogue usable_kwh taken as already usable capacity.
+- Segments: A = >=5 cut-hours/month; B = median cut >=20 min; C = the rest.

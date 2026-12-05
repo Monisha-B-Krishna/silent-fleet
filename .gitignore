@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+data/telemetry/
+data_clean/telemetry_unified.parquet
+data_clean/telemetry_clean.parquet
+data_clean/outage_events.parquet
+*.ipynb_checkpoints
